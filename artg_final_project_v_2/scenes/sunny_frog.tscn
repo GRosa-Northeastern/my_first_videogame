@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1tkjqpg1v536"]
+
+[ext_resource type="Texture2D" uid="uid://yuow3psxo8xg" path="res://assets/Characters/Enemies and NPC/sunny_froggy/sunny-froggy-taunting.png" id="1_rdje4"]
+[ext_resource type="Script" uid="uid://bdtfwkmfiev5y" path="res://scripts/head_box.gd" id="2_8av4w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkmpd"]
+atlas = ExtResource("1_rdje4")
+region = Rect2(0, 0, 53, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sfjl"]
+atlas = ExtResource("1_rdje4")
+region = Rect2(53, 0, 53, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiubo"]
+atlas = ExtResource("1_rdje4")
+region = Rect2(106, 0, 53, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1uh2"]
+atlas = ExtResource("1_rdje4")
+region = Rect2(159, 0, 53, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wj3e4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkmpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sfjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiubo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1uh2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffoi3"]
+radius = 9.055386
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -21)
+sprite_frames = SubResource("SpriteFrames_wj3e4")
+autoplay = "default"
+frame_progress = 0.33535585
+
+[node name="HeadBox" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("2_8av4w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadBox"]
+position = Vector2(2, -26)
+shape = SubResource("CircleShape2D_ffoi3")
+
+[connection signal="body_entered" from="HeadBox" to="HeadBox" method="_on_body_entered"]

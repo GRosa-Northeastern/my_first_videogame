@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://0o4qhi50ar5v"]
+
+[ext_resource type="Texture2D" uid="uid://yk3hm8cevg2f" path="res://assets/Environment/Forest Pack/Base Forest/tileset.png" id="1_ba0x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
+size = Vector2(32, 31)
+
+[node name="Platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_ba0x2")
+region_enabled = true
+region_rect = Rect2(48, 159.5, 32, 31.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_nlgqw")
